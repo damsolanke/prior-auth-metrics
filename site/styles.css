@@ -32,27 +32,6 @@
   --max: 76rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ink: #e9edf6;
-    --ink-2: #aeb7cb;
-    --ink-3: #8d97ad;
-    --page: #0f1631;
-    --hairline: #2d3a60;
-    --axis: #56627f;
-    --rule: #e9edf6;
-    --approved: #4a78e0;
-    --denied: #d9692f;
-    --track: #22305f;
-    --band-near: #1f2d5c;
-    --band-far: #172247;
-    --chip-hover: #1c2a57;
-    --link: #a9c1ff;
-    --focus: #a9c1ff;
-    --error: #ff9c9c;
-  }
-}
 
 *,
 *::before,
@@ -1374,3 +1353,19 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* White-based theme: light hero, header and footer, cobalt as the accent */
+:root { color-scheme: light; }
+.hero { background: linear-gradient(180deg, #f3f6fc 0%, #ffffff 100%); color: var(--ink); border-bottom: 1px solid var(--hairline); }
+.hero h1, .hero__plan { color: var(--cobalt); }
+.hero__meta { border-top-color: var(--cobalt); }
+.hero__meta-line { border-bottom-color: var(--hairline); }
+.hero__meta-line > span { color: var(--cobalt); }
+.hero__flag { color: var(--ink-2); }
+.hero a, .hero__flag a { color: var(--cobalt); }
+.site-footer, .site-header { background: #f3f6fc; color: var(--ink); border-top: 3px solid var(--cobalt); }
+.site-header { border-top: 0; border-bottom: 3px solid var(--cobalt); }
+.site-footer a, .site-header a { color: var(--cobalt); }
+.site-footer__fine, .site-header__meta { color: var(--ink-2); }
+.site-header :focus-visible { outline-color: var(--cobalt); }
+.hero__title { color: var(--ink); }
