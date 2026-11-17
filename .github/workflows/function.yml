@@ -1,0 +1,59 @@
+name: function
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "function_app/**"
+      - "metrics/**"
+      - "pa_azure/**"
+      - "scripts/vendor_shared.py"
+      - ".github/workflows/function.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: function
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy the Function App
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Run tests
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pytest
+
+      - name: Copy the shared packages into the app
+        run: python scripts/vendor_shared.py function_app
+
+      # Built on the Linux runner with Python 3.11, matching the Flex Consumption runtime.
+      - name: Install dependencies into the package
+        run: python -m pip install -r function_app/requirements.txt --target function_app/.python_packages/lib/site-packages
+
+      - name: Sign in to Azure with OpenID Connect
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure Functions
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ vars.FUNCTION_APP_NAME }}
+          package: function_app
+          respect-funcignore: true

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Load Data | Lone Star Senior Health</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the upload form</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="site-header__plan">Lone Star Senior Health</p>
+      <h1 class="site-header__title">Load prior authorization data</h1>
+      <p class="site-header__meta">
+        Signed in as <span id="signed-in-user">checking</span>.
+        <a href="/logout" id="sign-out">Sign out</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="container admin-panel">
+    <section class="section" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">Upload a CSV file</h2>
+      <p>
+        Upload the next year's requests file, or an updated prior authorization list. The file goes to private
+        storage first. The daily job checks it again, loads it into the database and then refreshes the public
+        figures. Only totals are ever published.
+      </p>
+      <form id="upload-form" action="/api/upload" method="post" enctype="multipart/form-data" novalidate>
+        <div class="form-field">
+          <label for="csv-file">CSV file</label>
+          <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required aria-describedby="file-help">
+          <p id="file-help" class="form-help">
+            Up to 10 MB, UTF-8. Use the header row from data/sample.csv for requests or
+            data/items_requiring_pa.csv for the list. Files with any other column are refused.
+          </p>
+        </div>
+        <button class="button" type="submit" id="upload-button">Upload</button>
+      </form>
+      <div id="upload-result" class="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="after-heading">
+      <h2 id="after-heading">After the upload</h2>
+      <ul>
+        <li>Accepted files are named with the upload time and kept in the processed container after loading.</li>
+        <li>A file that fails the database checks moves to processed/rejected with the reason attached.</li>
+        <li>Rows with a request ID already in the database replace the old values, so a corrected file can be sent again.</li>
+      </ul>
+      <p><a href="/">Back to the public page</a></p>
+    </section>
+  </main>
+</body>
+</html>

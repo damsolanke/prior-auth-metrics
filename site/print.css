@@ -1,0 +1,91 @@
+/* Print: black on white, every table on paper, link targets spelled out. */
+
+@page {
+  margin: 1.5cm;
+}
+
+:root {
+  --color-text: #000000;
+  --color-muted: #333333;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: #999999;
+  --color-link: #000000;
+  --color-notice: #ffffff;
+  --color-notice-border: #000000;
+}
+
+body {
+  font-size: 10.5pt;
+  color: #000000;
+  background: #ffffff;
+}
+
+.skip-link,
+.status,
+noscript,
+#downloads {
+  display: none !important;
+}
+
+.container {
+  max-width: none;
+  padding: 0;
+}
+
+.site-header {
+  padding-top: 0;
+}
+
+.notice {
+  border: 1px solid #000000;
+  margin: 0.5cm 0;
+}
+
+.notice p {
+  padding: 0.25cm;
+}
+
+.section {
+  margin: 0.6cm 0;
+}
+
+.table-wrap {
+  overflow: visible;
+}
+
+.data-table {
+  font-size: 9.5pt;
+}
+
+.data-table thead {
+  display: table-header-group;
+}
+
+.data-table tr,
+.summary-grid__item,
+.definition-list dd {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+h2 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+#items {
+  break-before: page;
+  page-break-before: always;
+}
+
+main a[href^="http"]::after,
+.site-footer a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 8pt;
+  word-break: break-all;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(3, 1fr);
+}

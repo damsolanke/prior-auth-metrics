@@ -1,0 +1,75 @@
+name: infra
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "infra/**"
+      - ".github/workflows/infra.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: infra
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-msitm5350-project2' }}
+
+jobs:
+  deploy:
+    name: Deploy Bicep
+    runs-on: ubuntu-latest
+    env:
+      SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN }}
+      SQL_ADMIN_OBJECT_ID: ${{ vars.SQL_ADMIN_OBJECT_ID }}
+      ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Sign in to Azure with OpenID Connect
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Check required variables
+        run: |
+          if [ -z "$SQL_ADMIN_LOGIN" ] || [ -z "$SQL_ADMIN_OBJECT_ID" ]; then
+            echo "::error::Set the SQL_ADMIN_LOGIN and SQL_ADMIN_OBJECT_ID repository variables first."
+            exit 1
+          fi
+
+      - name: Preview changes
+        run: |
+          az deployment group what-if \
+            --resource-group "$RESOURCE_GROUP" \
+            --template-file infra/main.bicep \
+            --parameters infra/main.parameters.json \
+            --parameters sqlAdminLogin="$SQL_ADMIN_LOGIN" sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" alertEmail="$ALERT_EMAIL"
+
+      - name: Deploy
+        run: |
+          az deployment group create \
+            --name "pa-metrics-${GITHUB_RUN_NUMBER}" \
+            --resource-group "$RESOURCE_GROUP" \
+            --template-file infra/main.bicep \
+            --parameters infra/main.parameters.json \
+            --parameters sqlAdminLogin="$SQL_ADMIN_LOGIN" sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" alertEmail="$ALERT_EMAIL" \
+            --query properties.outputs --output json > outputs.json
+
+      - name: Show the values the other workflows need
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          outputs = json.load(open("outputs.json"))
+          print("### Deployment outputs\n")
+          print("| Output | Value |\n| --- | --- |")
+          for name, item in outputs.items():
+              print(f"| {name} | `{item['value']}` |")
+          print("\nSet repository variables FUNCTION_APP_NAME and METRICS_URL from these values.")
+          EOF

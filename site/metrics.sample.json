@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "plan_name": "Lone Star Senior Health",
+  "contract_number": "H9999",
+  "organization_type": "Medicare Advantage organization",
+  "reporting_year": 2025,
+  "reporting_period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "timezone": "America/Chicago"
+  },
+  "generated_at": "2026-11-17T17:38:11Z",
+  "regulation": {
+    "citation": "42 CFR 422.122(c)",
+    "rule": "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)",
+    "ecfr_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.122",
+    "fact_sheet_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f",
+    "reporting_level": "Medicare Advantage contract",
+    "excludes": "Drugs"
+  },
+  "data_notice": "Lone Star Senior Health is a fictional health plan and H9999 is not a real contract. Every figure here is computed from synthetic data generated for a course project. No real members, providers or claims are involved.",
+  "method": {
+    "cohort": "received",
+    "cohort_description": "Requests the plan received from January 1 through December 31, 2025 (America/Chicago time).",
+    "outcome_basis": "final",
+    "appeal_denominator": "appealed",
+    "extension_denominator": "all_requests",
+    "rounding": "Percentages are rounded half up to 1 decimal place(s). Hours are rounded to 1 and days to 2.",
+    "counting": "Each prior authorization request counts once, including follow-on requests within one episode of care. Drugs are excluded. Response times are calendar time, not business hours."
+  },
+  "counts": {
+    "drug_excluded": 0,
+    "pending_excluded": 0,
+    "outside_period": 0,
+    "requests": 20000,
+    "standard_requests": 16944,
+    "expedited_requests": 3056,
+    "extended_requests": 495,
+    "appeals": 311,
+    "appeals_decided": 294,
+    "appeals_open": 17
+  },
+  "items_requiring_prior_authorization": [
+    {
+      "item_code": "75574",
+      "code_system": "CPT",
+      "description": "CT angiography of the heart arteries (coronary CTA)",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "74177",
+      "code_system": "CPT",
+      "description": "CT scan of the abdomen and pelvis, with contrast",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "71250",
+      "code_system": "CPT",
+      "description": "CT scan of the chest, without contrast",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "73721",
+      "code_system": "CPT",
+      "description": "MRI of a leg joint such as the knee, without contrast",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "70553",
+      "code_system": "CPT",
+      "description": "MRI of the brain, without and then with contrast",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "72148",
+      "code_system": "CPT",
+      "description": "MRI of the lower back (lumbar spine), without contrast",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "78815",
+      "code_system": "CPT",
+      "description": "PET/CT scan from the base of the skull to mid-thigh",
+      "category": "Advanced imaging",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "90867",
+      "code_system": "CPT",
+      "description": "Transcranial magnetic stimulation for depression, first treatment",
+      "category": "Behavioral health",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "E0601",
+      "code_system": "HCPCS",
+      "description": "CPAP machine for sleep apnea",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "E0784",
+      "code_system": "HCPCS",
+      "description": "External insulin infusion pump",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "K0823",
+      "code_system": "HCPCS",
+      "description": "Power wheelchair, group 2 standard",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "K0856",
+      "code_system": "HCPCS",
+      "description": "Power wheelchair, group 3 with a single power option",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "E0260",
+      "code_system": "HCPCS",
+      "description": "Semi-electric hospital bed with mattress",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "E2402",
+      "code_system": "HCPCS",
+      "description": "Wound vacuum pump (negative pressure wound therapy)",
+      "category": "Durable medical equipment",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "81162",
+      "code_system": "CPT",
+      "description": "BRCA1 and BRCA2 gene test for inherited breast and ovarian cancer risk",
+      "category": "Genetic testing",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "81519",
+      "code_system": "CPT",
+      "description": "Breast cancer gene expression test (21-gene recurrence score)",
+      "category": "Genetic testing",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "81479",
+      "code_system": "CPT",
+      "description": "Unlisted molecular pathology test",
+      "category": "Genetic testing",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "0023",
+      "code_system": "Revenue code",
+      "description": "Home health care, start of an episode of care",
+      "category": "Home health",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "G0299",
+      "code_system": "HCPCS",
+      "description": "Home visits by a registered nurse",
+      "category": "Home health",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "27130",
+      "code_system": "CPT",
+      "description": "Total hip replacement",
+      "category": "Joint replacement",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "27447",
+      "code_system": "CPT",
+      "description": "Total knee replacement",
+      "category": "Joint replacement",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "G0277",
+      "code_system": "HCPCS",
+      "description": "Hyperbaric oxygen therapy, per 30 minutes",
+      "category": "Other services",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "A0428",
+      "code_system": "HCPCS",
+      "description": "Scheduled non-emergency ambulance trip (basic life support)",
+      "category": "Other services",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "29881",
+      "code_system": "CPT",
+      "description": "Knee arthroscopy to repair or remove a torn meniscus",
+      "category": "Outpatient surgery",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "63047",
+      "code_system": "CPT",
+      "description": "Lower back surgery to relieve pressure on nerves (laminectomy)",
+      "category": "Outpatient surgery",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "22551",
+      "code_system": "CPT",
+      "description": "Neck spine fusion with disc removal (ACDF)",
+      "category": "Outpatient surgery",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "63650",
+      "code_system": "CPT",
+      "description": "Spinal cord stimulator trial, lead placement",
+      "category": "Outpatient surgery",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "15823",
+      "code_system": "CPT",
+      "description": "Upper eyelid surgery for drooping lids (blepharoplasty)",
+      "category": "Outpatient surgery",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "64635",
+      "code_system": "CPT",
+      "description": "Radiofrequency nerve ablation for lower back pain",
+      "category": "Pain management",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "0024",
+      "code_system": "Revenue code",
+      "description": "Inpatient rehabilitation facility stay",
+      "category": "Post-acute facility care",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "0022",
+      "code_system": "Revenue code",
+      "description": "Skilled nursing facility stay",
+      "category": "Post-acute facility care",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "L5856",
+      "code_system": "HCPCS",
+      "description": "Microprocessor-controlled prosthetic knee",
+      "category": "Prosthetics and orthotics",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "77385",
+      "code_system": "CPT",
+      "description": "Intensity-modulated radiation therapy (IMRT) treatment",
+      "category": "Radiation therapy",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "77520",
+      "code_system": "CPT",
+      "description": "Proton beam radiation treatment",
+      "category": "Radiation therapy",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "77373",
+      "code_system": "CPT",
+      "description": "Stereotactic body radiation therapy (SBRT) treatment",
+      "category": "Radiation therapy",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "93798",
+      "code_system": "CPT",
+      "description": "Cardiac rehabilitation session with heart monitoring",
+      "category": "Rehabilitation",
+      "effective_from": "2024-01-01",
+      "effective_to": "2025-06-30"
+    },
+    {
+      "item_code": "97110",
+      "code_system": "CPT",
+      "description": "Outpatient physical therapy exercises, after the first 12 visits",
+      "category": "Rehabilitation",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "G0399",
+      "code_system": "HCPCS",
+      "description": "Home sleep apnea test",
+      "category": "Sleep studies",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "95811",
+      "code_system": "CPT",
+      "description": "Overnight sleep study in a lab with CPAP adjustment",
+      "category": "Sleep studies",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    },
+    {
+      "item_code": "95810",
+      "code_system": "CPT",
+      "description": "Overnight sleep study in a sleep lab",
+      "category": "Sleep studies",
+      "effective_from": "2024-01-01",
+      "effective_to": null
+    }
+  ],
+  "metrics": {
+    "standard_approved": {
+      "item": 2,
+      "citation": "42 CFR 422.122(c)(2)",
+      "label": "Standard requests approved",
+      "percent": 90.1,
+      "numerator": 15270,
+      "denominator": 16944,
+      "denominator_label": "standard requests",
+      "definition": "Standard requests approved at the initial determination or later on appeal, divided by all standard requests with a determination."
+    },
+    "standard_denied": {
+      "item": 3,
+      "citation": "42 CFR 422.122(c)(3)",
+      "label": "Standard requests denied",
+      "percent": 9.9,
+      "numerator": 1674,
+      "denominator": 16944,
+      "denominator_label": "standard requests",
+      "definition": "Standard requests denied at the initial determination and not overturned on appeal, divided by all standard requests with a determination."
+    },
+    "standard_approved_after_appeal": {
+      "item": 4,
+      "citation": "42 CFR 422.122(c)(4)",
+      "label": "Standard requests approved after appeal",
+      "percent": 59.8,
+      "numerator": 146,
+      "denominator": 244,
+      "denominator_label": "decided appeals of standard requests",
+      "definition": "Standard requests denied, appealed and approved on appeal (any appeal level), divided by standard requests whose appeal has been decided."
+    },
+    "extended_and_approved": {
+      "item": 5,
+      "citation": "42 CFR 422.122(c)(5)",
+      "label": "Requests approved after the review timeframe was extended",
+      "percent": 1.8,
+      "numerator": 356,
+      "denominator": 20000,
+      "denominator_label": "requests",
+      "definition": "Requests whose review timeframe was extended and that were approved at the initial determination, divided by all requests with a determination, standard and expedited."
+    },
+    "expedited_approved": {
+      "item": 6,
+      "citation": "42 CFR 422.122(c)(6)",
+      "label": "Expedited requests approved",
+      "percent": 92.8,
+      "numerator": 2836,
+      "denominator": 3056,
+      "denominator_label": "expedited requests",
+      "definition": "Expedited requests approved at the initial determination or later on appeal, divided by all expedited requests with a determination."
+    },
+    "expedited_denied": {
+      "item": 7,
+      "citation": "42 CFR 422.122(c)(7)",
+      "label": "Expedited requests denied",
+      "percent": 7.2,
+      "numerator": 220,
+      "denominator": 3056,
+      "denominator_label": "expedited requests",
+      "definition": "Expedited requests denied at the initial determination and not overturned on appeal, divided by all expedited requests with a determination."
+    },
+    "standard_decision_time": {
+      "item": 8,
+      "citation": "42 CFR 422.122(c)(8)",
+      "label": "Time to a decision for standard requests",
+      "count": 16944,
+      "mean_hours": 121.3,
+      "median_hours": 102.5,
+      "mean_days": 5.05,
+      "median_days": 4.27,
+      "definition": "Calendar time from when the plan received the request to its initial determination, across standard requests with a determination. Days are hours divided by 24."
+    },
+    "expedited_decision_time": {
+      "item": 9,
+      "citation": "42 CFR 422.122(c)(9)",
+      "label": "Time to a decision for expedited requests",
+      "count": 3056,
+      "mean_hours": 26.5,
+      "median_hours": 22.5,
+      "mean_days": 1.11,
+      "median_days": 0.94,
+      "definition": "Calendar time from when the plan received the request to its initial determination, across expedited requests with a determination. Days are hours divided by 24."
+    }
+  },
+  "supplementary": {
+    "standard_extended_and_approved": {
+      "label": "Standard requests approved after an extension",
+      "percent": 2.1,
+      "numerator": 356,
+      "denominator": 16944,
+      "denominator_label": "standard requests",
+      "definition": "Standard requests whose review timeframe was extended and that were approved at the initial determination, divided by all standard requests with a determination."
+    },
+    "expedited_extended_and_approved": {
+      "label": "Expedited requests approved after an extension",
+      "percent": 0.0,
+      "numerator": 0,
+      "denominator": 3056,
+      "denominator_label": "expedited requests",
+      "definition": "Expedited requests whose review timeframe was extended and that were approved at the initial determination, divided by all expedited requests with a determination."
+    },
+    "standard_denied_after_appeal": {
+      "label": "Standard requests still denied after appeal",
+      "percent": 40.2,
+      "numerator": 98,
+      "denominator": 244,
+      "denominator_label": "decided appeals of standard requests",
+      "definition": "Standard requests whose denial was upheld on appeal, divided by standard requests whose appeal has been decided."
+    },
+    "expedited_approved_after_appeal": {
+      "label": "Expedited requests approved after appeal",
+      "percent": 68.0,
+      "numerator": 34,
+      "denominator": 50,
+      "denominator_label": "decided appeals of expedited requests",
+      "definition": "Expedited requests denied, appealed and approved on appeal, divided by expedited requests whose appeal has been decided."
+    }
+  },
+  "data_quality_notes": [
+    "17 appeals were still open when this report was generated. They do not count as approved after appeal and are left out of the appeal denominator.",
+    "Appeal outcomes are counted as of the date this report was generated."
+  ]
+}
