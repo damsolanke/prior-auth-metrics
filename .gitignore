@@ -15,3 +15,4 @@ function_app/pa_azure/
 api/metrics/
 
 .DS_Store
+deploy-*.log
