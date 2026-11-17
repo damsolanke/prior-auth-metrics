@@ -13,6 +13,7 @@ on:
       - ".github/workflows/site.yml"
 
 permissions:
+  id-token: write
   contents: read
 
 concurrency:
@@ -40,10 +41,32 @@ jobs:
           METRICS_URL: ${{ vars.METRICS_URL }}
         run: python scripts/configure_site.py --metrics-url "$METRICS_URL"
 
+      - name: Sign in to Azure with OpenID Connect
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # The deployment token is read at run time and masked, so GitHub never stores it.
+      - name: Fetch the deployment token
+        id: swa
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-msitm5350-project2' }}
+        run: |
+          name=$(az staticwebapp list --resource-group "$RESOURCE_GROUP" --query "[0].name" --output tsv)
+          token=$(az staticwebapp secrets list --name "$name" --resource-group "$RESOURCE_GROUP" --query properties.apiKey --output tsv)
+          if [ -z "$token" ]; then
+            echo "::error::No Static Web App found in $RESOURCE_GROUP. Run the infra workflow first."
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+
       - name: Deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
           action: upload
           app_location: site
           api_location: api

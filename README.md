@@ -151,19 +151,13 @@ Everything below runs in your own subscription and GitHub repository. Static Web
      --tags course=MSITM-5350 project=Project-2 owner=Adedamola-Solanke data=synthetic
    ```
 
-2. Create a deployment identity for GitHub. Register an Entra application, add a federated credential with the subject `repo:OWNER/REPO:ref:refs/heads/main`, and give its service principal Contributor plus Role Based Access Control Administrator on the resource group. That second role lets the template assign roles to the Function's identity.
+2. Create a deployment identity for GitHub. Register an Entra application, add a federated credential for the `main` branch, and give its service principal Contributor plus Role Based Access Control Administrator on the resource group. That second role lets the template assign roles to the Function's identity. The subject has to match the claim GitHub presents exactly. For this repository GitHub sends the owner and repository IDs too, as in `repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main`, and a failed `azure/login` step prints the subject it presented.
 
 3. Add repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`. Add repository variables `SQL_ADMIN_LOGIN` and `SQL_ADMIN_OBJECT_ID` for the Entra user or group that will administer SQL, plus `ALERT_EMAIL` and `AZURE_RESOURCE_GROUP` if you want them.
 
 4. Run the `infra` workflow. Its summary lists the outputs. Copy `functionAppName` into a `FUNCTION_APP_NAME` variable and `metricsJsonUrl` into `METRICS_URL`.
 
-5. Fetch the Static Web Apps deployment token and store it as the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret.
-
-   ```bash
-   az staticwebapp secrets list --name STATIC_WEB_APP_NAME --query properties.apiKey --output tsv
-   ```
-
-6. Load the database from a machine with ODBC Driver 18 for SQL Server, signed in with `az login` as the SQL admin. Allow your IP first, either with the `clientIpAddress` template parameter or a firewall rule. From there the loader creates the schema, merges the CSVs and grants the Function's identity `db_datareader` and `db_datawriter`.
+5. Load the database from a machine with ODBC Driver 18 for SQL Server, signed in with `az login` as the SQL admin. Allow your IP first, either with the `clientIpAddress` template parameter or a firewall rule. From there the loader creates the schema, merges the CSVs and grants the Function's identity `db_datareader` and `db_datawriter`.
 
    ```bash
    .venv/bin/python data/load_sql.py --server SQL_SERVER_FQDN --database sqldb-pa-metrics --schema \
@@ -173,9 +167,11 @@ Everything below runs in your own subscription and GitHub repository. Static Web
 
    `sql/grant_function_identity.sql` does the same grant from `sqlcmd` or the portal query editor.
 
-7. Run the `function` and `site` workflows. After that, each push to `main` redeploys whatever changed.
+   On a Mac, Homebrew's `msodbcsql18` formula installs the driver, and since Homebrew 7 the tap has to be trusted first (`brew trust --formula microsoft/mssql-release/msodbcsql18`). If the driver then reports that the OpenSSL library could not be loaded, Homebrew's default `openssl` has moved to version 4, which Driver 18 does not load. Point it at OpenSSL 3 for that one command by prefixing it with `DYLD_LIBRARY_PATH=$(brew --prefix openssl@3)/lib`.
 
-8. Publish the first report without waiting for the timer, and check the runtime.
+6. Run the `function` and `site` workflows. After that, each push to `main` redeploys whatever changed.
+
+7. Publish the first report without waiting for the timer, and check the runtime.
 
    ```bash
    KEY=$(az functionapp keys list -g rg-msitm5350-project2 -n FUNCTION_APP_NAME --query functionKeys.default -o tsv)
@@ -183,7 +179,7 @@ Everything below runs in your own subscription and GitHub repository. Static Web
    curl -H "x-functions-key: $KEY" "https://FUNCTION_APP_NAME.azurewebsites.net/api/health?sql=1"
    ```
 
-9. Give yourself the `admin` role. Static Web Apps sends an invitation link, and the role applies once you open it and sign in with Entra ID.
+8. Give yourself the `admin` role. Static Web Apps sends an invitation link, and the role applies once you open it and sign in with Entra ID.
 
    ```bash
    az staticwebapp users invite --name STATIC_WEB_APP_NAME --authentication-provider AAD \
@@ -196,7 +192,7 @@ Loading next year's data works the same way from the admin page. Upload the requ
 
 This deployment holds synthetic data only. It has never held protected health information and must not be used for real member data as configured.
 
-- **Identity.** The Function uses its system-assigned managed identity for SQL, both storage accounts and Application Insights. SQL accepts Entra ID logins only, so the server has no SQL admin password. GitHub Actions signs in with OpenID Connect, so no Azure credential is stored in the repository.
+- **Identity.** The Function uses its system-assigned managed identity for SQL, both storage accounts and Application Insights. SQL accepts Entra ID logins only, so the server has no SQL admin password. GitHub Actions signs in with OpenID Connect, so no Azure credential is stored in the repository. The `site` workflow reads the Static Web Apps deployment token from Azure at run time and masks it, so that token is never stored in GitHub either.
 - **Least privilege in the database.** The Function's identity is a contained database user with `db_datareader` and `db_datawriter`, nothing more. When the job reads requests it selects only the columns the calculation needs, never `member_id`.
 - **Only totals are public.** The `public` container allows anonymous reads of individual blobs but not listing, and the job writes nothing there except the report files. Request rows stay in SQL, where only the Function's identity and the Entra admin can read them. Loaded CSVs in `processed` are deleted after 30 days by a lifecycle rule.
 - **Two storage accounts on purpose.** Shared key access is an account-wide switch. It is off for the account that holds the Functions host data and the public container. It is on only for the intake account, because the upload API needs it.
