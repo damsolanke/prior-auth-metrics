@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+local.settings.json
+*.env
+.env
+node_modules/
+.python_packages/
+data/generated/
+
+# Copies made by scripts/vendor_shared.py at build time
+function_app/metrics/
+function_app/pa_azure/
+api/metrics/
+
+.DS_Store

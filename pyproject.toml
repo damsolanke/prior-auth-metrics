@@ -1,0 +1,15 @@
+[project]
+name = "prior-auth-metrics"
+version = "1.0.0"
+description = "Public prior authorization metrics for a fictional Medicare Advantage plan (42 CFR 422.122(c)), built on Azure."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

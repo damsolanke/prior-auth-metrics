@@ -1,0 +1,201 @@
+request_id,item_code,item_name,category,request_type,submitted_at,decided_at,initial_decision,extended,appealed,appeal_outcome,member_id
+PA-2025-000001,81162,BRCA1 and BRCA2 gene test for inherited breast and ovarian cancer risk,Genetic testing,standard,2025-01-01T09:46:34Z,2025-01-02T05:54:32Z,approved,false,false,,SYN-3RNM96S2
+PA-2025-000002,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-01T11:21:21Z,2025-01-07T23:56:53Z,approved,false,false,,SYN-QKDSQD2U
+PA-2025-000003,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-01T11:43:59Z,2025-01-13T16:46:54Z,approved,false,false,,SYN-YKHPDJAP
+PA-2025-000004,27447,Total knee replacement,Joint replacement,standard,2025-01-01T12:18:22Z,2025-01-05T23:34:43Z,approved,false,false,,SYN-UUBQ979G
+PA-2025-000005,29881,Knee arthroscopy to repair or remove a torn meniscus,Outpatient surgery,expedited,2025-01-01T14:00:45Z,2025-01-02T12:14:05Z,approved,false,false,,SYN-GY2UV648
+PA-2025-000006,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-01T14:18:23Z,2025-01-02T04:40:47Z,approved,false,false,,SYN-UPHGEWC2
+PA-2025-000007,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T14:21:50Z,2025-01-05T04:53:43Z,approved,false,false,,SYN-TEZ343HV
+PA-2025-000008,78815,PET/CT scan from the base of the skull to mid-thigh,Advanced imaging,standard,2025-01-01T14:22:56Z,2025-01-04T01:11:50Z,approved,false,false,,SYN-5B6V38JT
+PA-2025-000009,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T14:39:56Z,2025-01-05T23:47:26Z,approved,false,false,,SYN-3RRMJW74
+PA-2025-000010,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T14:58:42Z,2025-01-04T07:30:58Z,approved,false,false,,SYN-92JBZZGZ
+PA-2025-000011,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-01T14:58:49Z,2025-01-06T05:12:13Z,approved,false,false,,SYN-A9GEMG22
+PA-2025-000012,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T15:03:31Z,2025-01-08T13:22:01Z,approved,false,false,,SYN-3RESXRJM
+PA-2025-000013,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T15:07:19Z,2025-01-07T19:51:10Z,approved,false,false,,SYN-JJQQK4G3
+PA-2025-000014,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-01T15:09:51Z,2025-01-05T07:44:05Z,denied,false,false,,SYN-ZTNZNUXK
+PA-2025-000015,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T15:19:13Z,2025-01-05T13:20:56Z,approved,false,false,,SYN-HVU44XJZ
+PA-2025-000016,77385,Intensity-modulated radiation therapy (IMRT) treatment,Radiation therapy,standard,2025-01-01T15:37:41Z,2025-01-11T06:39:59Z,approved,false,false,,SYN-9M7YGNJ6
+PA-2025-000017,93798,Cardiac rehabilitation session with heart monitoring,Rehabilitation,standard,2025-01-01T15:43:52Z,2025-01-11T03:47:07Z,approved,false,false,,SYN-PBHFVSV9
+PA-2025-000018,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T15:47:21Z,2025-01-02T02:12:55Z,approved,false,false,,SYN-B8QANAVN
+PA-2025-000019,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T15:50:55Z,2025-01-08T12:02:18Z,approved,false,false,,SYN-2AJA9Z8T
+PA-2025-000020,95811,Overnight sleep study in a lab with CPAP adjustment,Sleep studies,expedited,2025-01-01T15:54:47Z,2025-01-02T20:34:58Z,denied,false,false,,SYN-DUHTPHVZ
+PA-2025-000021,0022,Skilled nursing facility stay,Post-acute facility care,standard,2025-01-01T15:55:15Z,2025-01-04T15:59:56Z,approved,false,false,,SYN-RKRDEP9U
+PA-2025-000022,0023,"Home health care, start of an episode of care",Home health,expedited,2025-01-01T16:13:19Z,2025-01-03T00:56:28Z,approved,false,false,,SYN-PXYA76R3
+PA-2025-000023,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-01T16:14:17Z,2025-01-04T19:27:28Z,approved,false,false,,SYN-7KC6AD55
+PA-2025-000024,71250,"CT scan of the chest, without contrast",Advanced imaging,expedited,2025-01-01T16:32:50Z,2025-01-03T09:18:00Z,approved,false,false,,SYN-CUG4Q4C9
+PA-2025-000025,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T16:39:16Z,2025-01-08T16:59:11Z,approved,false,false,,SYN-GUQVABGT
+PA-2025-000026,E0260,Semi-electric hospital bed with mattress,Durable medical equipment,standard,2025-01-01T16:47:15Z,2025-01-05T01:59:27Z,approved,false,false,,SYN-JD7RYDAC
+PA-2025-000027,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T16:53:32Z,2025-01-02T00:26:53Z,approved,false,false,,SYN-6AT8D4L8
+PA-2025-000028,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T16:58:52Z,2025-01-09T14:35:51Z,approved,false,false,,SYN-H6SQ9L9Z
+PA-2025-000029,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-01T17:23:17Z,2025-01-09T00:53:41Z,approved,false,false,,SYN-D6HJSLF3
+PA-2025-000030,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T17:33:26Z,2025-01-07T19:10:32Z,approved,false,false,,SYN-DS2Y3DP5
+PA-2025-000031,0024,Inpatient rehabilitation facility stay,Post-acute facility care,standard,2025-01-01T17:36:00Z,2025-01-04T04:51:01Z,denied,false,false,,SYN-E468GLSP
+PA-2025-000032,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-01T17:47:27Z,2025-01-02T10:02:04Z,approved,false,false,,SYN-RMMWH4KW
+PA-2025-000033,27130,Total hip replacement,Joint replacement,standard,2025-01-01T17:55:45Z,2025-01-03T02:41:30Z,approved,false,false,,SYN-KTM7U764
+PA-2025-000034,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-01T17:57:48Z,2025-01-02T16:55:56Z,approved,false,false,,SYN-FYL9YLSN
+PA-2025-000035,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T17:59:21Z,2025-01-04T12:45:06Z,approved,false,false,,SYN-XUDWJV5X
+PA-2025-000036,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,standard,2025-01-01T18:04:43Z,2025-01-04T16:29:26Z,approved,false,false,,SYN-5B6V38JT
+PA-2025-000037,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-01T18:09:40Z,2025-01-04T12:34:12Z,approved,false,false,,SYN-DP2EK6T7
+PA-2025-000038,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-01T18:13:39Z,2025-01-06T08:53:39Z,approved,false,false,,SYN-C9H3YAUR
+PA-2025-000039,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-01T18:14:40Z,2025-01-02T12:25:02Z,approved,false,false,,SYN-ZUA5YG3S
+PA-2025-000040,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T18:16:28Z,2025-01-02T05:58:48Z,approved,false,false,,SYN-7D278JS6
+PA-2025-000041,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-01T18:21:42Z,2025-01-03T16:30:24Z,approved,false,false,,SYN-M3Z89WMX
+PA-2025-000042,93798,Cardiac rehabilitation session with heart monitoring,Rehabilitation,standard,2025-01-01T18:23:50Z,2025-01-06T16:01:45Z,approved,false,false,,SYN-U4ZZVPUE
+PA-2025-000043,71250,"CT scan of the chest, without contrast",Advanced imaging,expedited,2025-01-01T18:36:25Z,2025-01-02T17:36:10Z,approved,false,false,,SYN-A5KR9Q8C
+PA-2025-000044,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,expedited,2025-01-01T18:38:51Z,2025-01-02T22:13:29Z,approved,false,false,,SYN-ZV8VC2CX
+PA-2025-000045,E0260,Semi-electric hospital bed with mattress,Durable medical equipment,standard,2025-01-01T18:40:49Z,2025-01-14T05:41:53Z,denied,false,false,,SYN-67VDAQ6K
+PA-2025-000046,27447,Total knee replacement,Joint replacement,standard,2025-01-01T18:48:05Z,2025-01-05T01:55:52Z,approved,false,false,,SYN-D4Z4XABN
+PA-2025-000047,0024,Inpatient rehabilitation facility stay,Post-acute facility care,expedited,2025-01-01T18:55:00Z,2025-01-02T16:32:06Z,approved,false,false,,SYN-TD936A48
+PA-2025-000048,81519,Breast cancer gene expression test (21-gene recurrence score),Genetic testing,standard,2025-01-01T19:12:02Z,2025-01-23T11:06:13Z,approved,true,false,,SYN-2AAS8SHK
+PA-2025-000049,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T19:27:50Z,2025-01-06T15:55:44Z,approved,false,false,,SYN-BGZ76437
+PA-2025-000050,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T19:29:03Z,2025-01-05T13:55:16Z,approved,false,false,,SYN-DSH5DUUY
+PA-2025-000051,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-01T19:45:17Z,2025-01-09T05:01:07Z,approved,false,false,,SYN-A8D47D7M
+PA-2025-000052,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T19:47:26Z,2025-01-08T09:31:47Z,denied,false,false,,SYN-PBZQTFNC
+PA-2025-000053,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-01T19:55:55Z,2025-01-05T14:39:04Z,approved,false,false,,SYN-982HKBYL
+PA-2025-000054,81479,Unlisted molecular pathology test,Genetic testing,standard,2025-01-01T20:00:39Z,2025-01-18T23:54:38Z,denied,true,false,,SYN-DGCAFX4H
+PA-2025-000055,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T20:10:41Z,2025-01-07T22:47:23Z,approved,false,false,,SYN-UFKJVQ5V
+PA-2025-000056,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T20:19:02Z,2025-01-04T16:18:38Z,approved,false,false,,SYN-62R6E88R
+PA-2025-000057,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,expedited,2025-01-01T20:23:57Z,2025-01-02T12:46:13Z,approved,false,false,,SYN-MQ4YQAF8
+PA-2025-000058,G0299,Home visits by a registered nurse,Home health,standard,2025-01-01T20:28:39Z,2025-01-05T13:59:12Z,approved,false,false,,SYN-52MJSW7Q
+PA-2025-000059,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T20:36:59Z,2025-01-04T14:26:53Z,approved,false,false,,SYN-F3WJDN5W
+PA-2025-000060,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-01T20:53:16Z,2025-01-10T08:33:44Z,approved,false,false,,SYN-6STLYF9C
+PA-2025-000061,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-01T20:55:02Z,2025-01-22T19:07:41Z,denied,true,true,upheld,SYN-ZGFQG7F5
+PA-2025-000062,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-01T21:03:45Z,2025-01-10T19:50:40Z,approved,false,false,,SYN-FW48G5F4
+PA-2025-000063,64635,Radiofrequency nerve ablation for lower back pain,Pain management,standard,2025-01-01T21:17:29Z,2025-01-06T07:33:26Z,approved,false,false,,SYN-FNSMB7E8
+PA-2025-000064,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T21:32:37Z,2025-01-07T07:59:00Z,denied,false,false,,SYN-VZ9TP9LG
+PA-2025-000065,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T21:44:38Z,2025-01-09T11:29:55Z,approved,false,false,,SYN-9L2GR9T2
+PA-2025-000066,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-01T21:47:18Z,2025-01-10T05:47:19Z,approved,false,false,,SYN-3U5G8GK9
+PA-2025-000067,L5856,Microprocessor-controlled prosthetic knee,Prosthetics and orthotics,standard,2025-01-01T21:51:36Z,2025-01-04T14:56:01Z,denied,false,false,,SYN-EZDWC63D
+PA-2025-000068,93798,Cardiac rehabilitation session with heart monitoring,Rehabilitation,standard,2025-01-01T22:09:11Z,2025-01-07T08:31:02Z,approved,false,false,,SYN-65KKABYD
+PA-2025-000069,K0823,"Power wheelchair, group 2 standard",Durable medical equipment,standard,2025-01-01T22:23:56Z,2025-01-04T21:21:47Z,denied,false,false,,SYN-5UY4C2B4
+PA-2025-000070,0022,Skilled nursing facility stay,Post-acute facility care,standard,2025-01-01T22:33:36Z,2025-01-04T06:33:24Z,approved,false,false,,SYN-ZSSY38NF
+PA-2025-000071,0022,Skilled nursing facility stay,Post-acute facility care,standard,2025-01-01T22:34:53Z,2025-01-05T23:10:06Z,approved,false,false,,SYN-KDPMVV2B
+PA-2025-000072,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,standard,2025-01-01T22:52:30Z,2025-01-11T08:56:01Z,approved,false,false,,SYN-FQ9RQZC6
+PA-2025-000073,93798,Cardiac rehabilitation session with heart monitoring,Rehabilitation,standard,2025-01-01T22:57:09Z,2025-01-10T01:26:41Z,approved,false,false,,SYN-BA8YCNXZ
+PA-2025-000074,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-01T23:04:07Z,2025-01-05T20:49:32Z,approved,false,false,,SYN-8R5VZL6D
+PA-2025-000075,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-01T23:18:08Z,2025-01-05T07:45:52Z,denied,false,false,,SYN-VXEM9FTY
+PA-2025-000076,E0784,External insulin infusion pump,Durable medical equipment,standard,2025-01-01T23:18:22Z,2025-01-04T08:18:49Z,approved,false,false,,SYN-ZMAPEML2
+PA-2025-000077,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-01T23:33:46Z,2025-01-03T03:47:09Z,approved,false,false,,SYN-RCKPNSAF
+PA-2025-000078,G0299,Home visits by a registered nurse,Home health,standard,2025-01-01T23:35:43Z,2025-01-09T19:23:06Z,approved,false,false,,SYN-UY43RPHE
+PA-2025-000079,0023,"Home health care, start of an episode of care",Home health,expedited,2025-01-01T23:54:46Z,2025-01-03T12:46:26Z,approved,false,false,,SYN-X6Q5N64D
+PA-2025-000080,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-01T23:59:36Z,2025-01-02T16:58:54Z,denied,false,false,,SYN-6PRL4YNK
+PA-2025-000081,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-01T23:59:56Z,2025-01-04T22:16:12Z,approved,false,false,,SYN-L78K63GP
+PA-2025-000082,63047,Lower back surgery to relieve pressure on nerves (laminectomy),Outpatient surgery,standard,2025-01-02T01:27:01Z,2025-01-05T22:18:34Z,approved,false,false,,SYN-F7H5CMK2
+PA-2025-000083,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-02T05:05:11Z,2025-01-20T03:58:38Z,approved,true,false,,SYN-Q8GYVKZV
+PA-2025-000084,63047,Lower back surgery to relieve pressure on nerves (laminectomy),Outpatient surgery,standard,2025-01-02T06:39:24Z,2025-01-06T00:18:49Z,approved,false,false,,SYN-YX994HR3
+PA-2025-000085,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-02T13:04:35Z,2025-01-25T15:01:13Z,approved,true,false,,SYN-KGCJTMVS
+PA-2025-000086,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-02T14:01:55Z,2025-01-03T04:06:52Z,approved,false,false,,SYN-2EHZLFVV
+PA-2025-000087,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-02T14:23:01Z,2025-01-05T16:49:56Z,approved,false,false,,SYN-GBQRCAPB
+PA-2025-000088,0022,Skilled nursing facility stay,Post-acute facility care,standard,2025-01-02T14:27:43Z,2025-01-03T04:17:31Z,denied,false,true,upheld,SYN-TLM76Y3S
+PA-2025-000089,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-02T14:52:04Z,2025-01-09T19:47:50Z,approved,false,false,,SYN-ZB4R3S6B
+PA-2025-000090,27130,Total hip replacement,Joint replacement,standard,2025-01-02T14:53:15Z,2025-01-14T08:02:08Z,approved,false,false,,SYN-HZQZX2GE
+PA-2025-000091,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-02T14:55:11Z,2025-01-03T02:59:32Z,approved,false,false,,SYN-2UUUU2R8
+PA-2025-000092,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T14:57:10Z,2025-01-06T15:54:23Z,approved,false,false,,SYN-G9VZZH65
+PA-2025-000093,0024,Inpatient rehabilitation facility stay,Post-acute facility care,expedited,2025-01-02T14:59:26Z,2025-01-05T07:57:04Z,approved,false,false,,SYN-WLDLAMKA
+PA-2025-000094,K0856,"Power wheelchair, group 3 with a single power option",Durable medical equipment,standard,2025-01-02T15:05:42Z,2025-01-02T20:40:17Z,denied,false,true,approved,SYN-UE6ECUSL
+PA-2025-000095,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-02T15:18:28Z,2025-01-03T20:08:40Z,approved,false,false,,SYN-G38JWZ2Q
+PA-2025-000096,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-02T15:19:50Z,2025-01-04T11:42:21Z,approved,false,false,,SYN-LG9U6E8K
+PA-2025-000097,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T15:40:28Z,2025-01-09T17:21:46Z,approved,false,false,,SYN-XL7ZFKEJ
+PA-2025-000098,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-02T15:41:53Z,2025-01-03T14:27:06Z,approved,false,false,,SYN-DURSUP8N
+PA-2025-000099,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T15:51:17Z,2025-01-10T23:32:23Z,approved,false,false,,SYN-AL9N2B38
+PA-2025-000100,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,standard,2025-01-02T15:53:29Z,2025-01-03T11:17:46Z,approved,false,false,,SYN-D24J7BV7
+PA-2025-000101,27130,Total hip replacement,Joint replacement,standard,2025-01-02T16:01:50Z,2025-01-07T05:28:04Z,approved,false,false,,SYN-A2JEUB8J
+PA-2025-000102,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-02T16:18:02Z,2025-01-06T15:38:02Z,approved,false,false,,SYN-4525DUSL
+PA-2025-000103,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-02T16:19:48Z,2025-01-05T06:33:49Z,approved,false,false,,SYN-KTUKMWH7
+PA-2025-000104,27447,Total knee replacement,Joint replacement,standard,2025-01-02T16:19:51Z,2025-01-19T22:31:04Z,approved,true,false,,SYN-QVZ8GNXB
+PA-2025-000105,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T16:35:16Z,2025-01-09T03:56:55Z,approved,false,false,,SYN-XZB6AN3K
+PA-2025-000106,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-02T17:04:53Z,2025-01-07T17:48:10Z,approved,false,false,,SYN-YACSX25W
+PA-2025-000107,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-02T17:16:54Z,2025-01-07T17:42:48Z,approved,false,false,,SYN-S5PCH52B
+PA-2025-000108,81519,Breast cancer gene expression test (21-gene recurrence score),Genetic testing,standard,2025-01-02T17:42:32Z,2025-01-07T03:28:35Z,approved,false,false,,SYN-RJXT5NXB
+PA-2025-000109,E0260,Semi-electric hospital bed with mattress,Durable medical equipment,standard,2025-01-02T17:53:40Z,2025-01-10T09:17:43Z,approved,false,false,,SYN-XE4HWK9X
+PA-2025-000110,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,standard,2025-01-02T18:06:55Z,2025-01-06T08:22:22Z,approved,false,false,,SYN-AP22H7PX
+PA-2025-000111,0022,Skilled nursing facility stay,Post-acute facility care,standard,2025-01-02T18:18:36Z,2025-01-08T18:24:33Z,approved,false,false,,SYN-VPJFYN3F
+PA-2025-000112,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T18:31:58Z,2025-01-06T01:55:52Z,approved,false,false,,SYN-U84BAMGP
+PA-2025-000113,77385,Intensity-modulated radiation therapy (IMRT) treatment,Radiation therapy,expedited,2025-01-02T18:35:53Z,2025-01-03T17:47:41Z,approved,false,false,,SYN-LBNYQRGB
+PA-2025-000114,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T18:50:15Z,2025-01-10T11:06:49Z,approved,false,false,,SYN-5R73RCLK
+PA-2025-000115,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T19:03:08Z,2025-01-05T11:36:35Z,approved,false,false,,SYN-FC2H4KSV
+PA-2025-000116,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T19:04:05Z,2025-01-04T17:00:19Z,approved,false,false,,SYN-L7AKQQYH
+PA-2025-000117,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-02T19:14:41Z,2025-01-06T20:05:49Z,approved,false,false,,SYN-HB8E9AFP
+PA-2025-000118,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-02T19:16:09Z,2025-01-04T14:38:26Z,approved,false,false,,SYN-UGN7HYFH
+PA-2025-000119,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-02T19:22:01Z,2025-01-09T09:23:12Z,approved,false,false,,SYN-MYSS7GQR
+PA-2025-000120,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-02T19:23:32Z,2025-01-08T07:28:16Z,approved,false,false,,SYN-USX7DCVE
+PA-2025-000121,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-02T19:30:58Z,2025-01-03T00:49:12Z,approved,false,false,,SYN-ST5YDRGK
+PA-2025-000122,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T19:32:36Z,2025-01-09T01:08:58Z,approved,false,false,,SYN-ULB3GSU6
+PA-2025-000123,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T19:46:31Z,2025-01-03T16:53:39Z,approved,false,false,,SYN-S72K4P7Z
+PA-2025-000124,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-02T19:54:59Z,2025-01-05T11:43:47Z,approved,false,false,,SYN-FPN2LV7E
+PA-2025-000125,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-02T19:58:04Z,2025-01-04T08:31:53Z,approved,false,false,,SYN-G2964MU9
+PA-2025-000126,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-02T20:02:05Z,2025-01-10T09:54:38Z,approved,false,false,,SYN-Y4BSFM9T
+PA-2025-000127,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-02T20:08:40Z,2025-01-13T12:56:12Z,denied,false,false,,SYN-X8REZCRX
+PA-2025-000128,78815,PET/CT scan from the base of the skull to mid-thigh,Advanced imaging,standard,2025-01-02T20:09:24Z,2025-01-14T03:42:19Z,approved,false,false,,SYN-7GCDJ6YM
+PA-2025-000129,27447,Total knee replacement,Joint replacement,standard,2025-01-02T20:15:20Z,2025-01-06T14:25:50Z,approved,false,false,,SYN-UGSYU53K
+PA-2025-000130,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T20:21:01Z,2025-01-19T19:53:15Z,approved,false,false,,SYN-GTVTLH2X
+PA-2025-000131,27130,Total hip replacement,Joint replacement,standard,2025-01-02T20:23:58Z,2025-01-10T14:10:54Z,approved,false,false,,SYN-ULBHLWLM
+PA-2025-000132,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-02T20:24:50Z,2025-01-16T18:44:38Z,approved,false,false,,SYN-ZNYXE7CB
+PA-2025-000133,64635,Radiofrequency nerve ablation for lower back pain,Pain management,standard,2025-01-02T20:26:45Z,2025-01-04T08:27:08Z,approved,false,false,,SYN-PRAXTCWN
+PA-2025-000134,G0299,Home visits by a registered nurse,Home health,standard,2025-01-02T20:57:16Z,2025-01-10T05:39:47Z,approved,false,false,,SYN-GVYVTB7S
+PA-2025-000135,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-02T21:17:24Z,2025-01-05T11:40:14Z,approved,false,false,,SYN-DRT4QBFM
+PA-2025-000136,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-02T21:23:28Z,2025-01-09T13:13:09Z,approved,false,false,,SYN-M3LNCN8M
+PA-2025-000137,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-02T21:32:28Z,2025-01-06T10:36:31Z,approved,false,false,,SYN-UUCWCSED
+PA-2025-000138,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T21:42:05Z,2025-01-06T11:02:40Z,approved,false,false,,SYN-ZEYNNY25
+PA-2025-000139,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T22:00:28Z,2025-01-09T18:31:01Z,approved,false,false,,SYN-QFJ9CGVQ
+PA-2025-000140,G0299,Home visits by a registered nurse,Home health,standard,2025-01-02T22:04:19Z,2025-01-03T08:16:25Z,denied,false,false,,SYN-AHC6EPPA
+PA-2025-000141,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-02T22:26:19Z,2025-01-06T21:41:52Z,approved,false,false,,SYN-NVP2AWDQ
+PA-2025-000142,64635,Radiofrequency nerve ablation for lower back pain,Pain management,standard,2025-01-02T22:28:48Z,2025-01-05T04:10:14Z,approved,false,false,,SYN-FQEEWMWZ
+PA-2025-000143,G0299,Home visits by a registered nurse,Home health,standard,2025-01-02T22:28:49Z,2025-01-05T13:49:31Z,approved,false,false,,SYN-AKUDBEKX
+PA-2025-000144,95811,Overnight sleep study in a lab with CPAP adjustment,Sleep studies,expedited,2025-01-02T22:51:21Z,2025-01-03T14:25:17Z,approved,false,false,,SYN-ZU6FF52R
+PA-2025-000145,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-02T22:53:36Z,2025-01-06T02:41:38Z,approved,false,false,,SYN-CMMHNM8Q
+PA-2025-000146,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-02T23:00:01Z,2025-01-07T22:18:12Z,approved,false,false,,SYN-SURV65LT
+PA-2025-000147,71250,"CT scan of the chest, without contrast",Advanced imaging,expedited,2025-01-02T23:03:23Z,2025-01-04T05:00:19Z,approved,false,false,,SYN-L3DQN856
+PA-2025-000148,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-02T23:14:47Z,2025-01-07T20:09:57Z,approved,false,false,,SYN-W3QUQBYX
+PA-2025-000149,27447,Total knee replacement,Joint replacement,standard,2025-01-02T23:28:15Z,2025-01-03T20:04:31Z,approved,false,false,,SYN-RG2DA3G6
+PA-2025-000150,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,expedited,2025-01-02T23:38:35Z,2025-01-05T03:57:37Z,approved,false,false,,SYN-2BXR2SJK
+PA-2025-000151,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-03T06:02:54Z,2025-01-04T22:31:43Z,approved,false,false,,SYN-W37ABAEA
+PA-2025-000152,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-03T07:08:17Z,2025-01-08T13:26:42Z,approved,false,false,,SYN-K8XLTF3X
+PA-2025-000153,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-03T09:49:39Z,2025-01-03T21:05:40Z,approved,false,false,,SYN-GLXMACPZ
+PA-2025-000154,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-03T10:28:00Z,2025-01-06T03:39:07Z,approved,false,false,,SYN-THUNDUH3
+PA-2025-000155,G0299,Home visits by a registered nurse,Home health,standard,2025-01-03T14:10:22Z,2025-01-07T03:17:41Z,approved,false,false,,SYN-VDKKBFER
+PA-2025-000156,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-03T14:18:48Z,2025-01-11T10:55:30Z,approved,false,false,,SYN-CG3NKXVV
+PA-2025-000157,A0428,Scheduled non-emergency ambulance trip (basic life support),Other services,standard,2025-01-03T14:25:12Z,2025-01-09T00:18:27Z,approved,false,false,,SYN-CNB3NT79
+PA-2025-000158,15823,Upper eyelid surgery for drooping lids (blepharoplasty),Outpatient surgery,standard,2025-01-03T14:25:51Z,2025-01-12T00:30:35Z,denied,false,true,approved,SYN-4LR6GU3D
+PA-2025-000159,A0428,Scheduled non-emergency ambulance trip (basic life support),Other services,standard,2025-01-03T14:40:44Z,2025-01-06T23:32:10Z,approved,false,false,,SYN-9W55KFCU
+PA-2025-000160,A0428,Scheduled non-emergency ambulance trip (basic life support),Other services,standard,2025-01-03T14:48:02Z,2025-01-08T08:02:34Z,approved,false,false,,SYN-AYT4BJMJ
+PA-2025-000161,77385,Intensity-modulated radiation therapy (IMRT) treatment,Radiation therapy,standard,2025-01-03T15:01:49Z,2025-01-06T15:07:52Z,approved,false,false,,SYN-XQ9PASXN
+PA-2025-000162,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-03T15:19:50Z,2025-01-04T02:11:28Z,denied,false,false,,SYN-XLHT7SH2
+PA-2025-000163,97110,"Outpatient physical therapy exercises, after the first 12 visits",Rehabilitation,standard,2025-01-03T15:41:13Z,2025-01-04T13:34:02Z,denied,false,false,,SYN-MGGTD8LB
+PA-2025-000164,0023,"Home health care, start of an episode of care",Home health,expedited,2025-01-03T15:51:48Z,2025-01-04T14:29:05Z,approved,false,false,,SYN-5KG7NQPR
+PA-2025-000165,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-03T15:52:16Z,2025-01-08T10:08:49Z,approved,false,false,,SYN-FEKTZ23B
+PA-2025-000166,77520,Proton beam radiation treatment,Radiation therapy,standard,2025-01-03T15:56:18Z,2025-01-07T13:25:09Z,denied,false,true,upheld,SYN-NKGRRSNG
+PA-2025-000167,63047,Lower back surgery to relieve pressure on nerves (laminectomy),Outpatient surgery,standard,2025-01-03T16:10:02Z,2025-01-05T05:34:38Z,approved,false,false,,SYN-79YYQCX3
+PA-2025-000168,74177,"CT scan of the abdomen and pelvis, with contrast",Advanced imaging,standard,2025-01-03T16:12:26Z,2025-01-06T16:26:57Z,approved,false,false,,SYN-JM4CM6XJ
+PA-2025-000169,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-03T16:47:36Z,2025-01-03T20:55:20Z,approved,false,false,,SYN-GGDVWCVA
+PA-2025-000170,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-03T16:58:03Z,2025-01-04T13:30:45Z,approved,false,false,,SYN-GK4Z8R94
+PA-2025-000171,L5856,Microprocessor-controlled prosthetic knee,Prosthetics and orthotics,standard,2025-01-03T17:23:48Z,2025-01-04T08:35:44Z,approved,false,false,,SYN-PW4UUMBN
+PA-2025-000172,70553,"MRI of the brain, without and then with contrast",Advanced imaging,expedited,2025-01-03T17:26:18Z,2025-01-04T11:14:01Z,approved,false,false,,SYN-25FALYVB
+PA-2025-000173,G0277,"Hyperbaric oxygen therapy, per 30 minutes",Other services,expedited,2025-01-03T17:26:36Z,2025-01-04T01:31:18Z,approved,false,false,,SYN-WEYMPSCR
+PA-2025-000174,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-03T17:31:28Z,2025-01-11T16:20:39Z,approved,false,false,,SYN-CXF6HGYS
+PA-2025-000175,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-03T17:32:13Z,2025-01-11T10:21:20Z,approved,false,false,,SYN-YY3W4R92
+PA-2025-000176,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-03T17:34:38Z,2025-01-08T09:15:31Z,approved,false,false,,SYN-MKDMWJG5
+PA-2025-000177,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-03T17:39:00Z,2025-01-07T09:51:27Z,denied,false,false,,SYN-3NJVGA9K
+PA-2025-000178,G0299,Home visits by a registered nurse,Home health,standard,2025-01-03T17:41:29Z,2025-01-03T18:34:15Z,approved,false,false,,SYN-EG2JJE7X
+PA-2025-000179,G0399,Home sleep apnea test,Sleep studies,standard,2025-01-03T17:47:14Z,2025-01-07T23:43:45Z,approved,false,false,,SYN-BH99JELR
+PA-2025-000180,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-03T18:00:19Z,2025-01-07T16:58:07Z,approved,false,false,,SYN-ESEQFYQS
+PA-2025-000181,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-03T18:06:32Z,2025-01-08T10:19:29Z,approved,false,false,,SYN-DP88U78B
+PA-2025-000182,71250,"CT scan of the chest, without contrast",Advanced imaging,standard,2025-01-03T18:13:02Z,2025-01-25T07:25:02Z,denied,true,false,,SYN-WCQ3QWVX
+PA-2025-000183,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-03T18:13:04Z,2025-01-08T13:49:32Z,approved,false,false,,SYN-W4MYNK9P
+PA-2025-000184,0023,"Home health care, start of an episode of care",Home health,standard,2025-01-03T18:18:07Z,2025-01-07T15:23:17Z,approved,false,false,,SYN-JCZP6KJZ
+PA-2025-000185,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-03T18:41:06Z,2025-01-04T13:10:48Z,approved,false,false,,SYN-NABJR8HU
+PA-2025-000186,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-03T19:06:36Z,2025-01-04T10:28:00Z,approved,false,false,,SYN-VHW3PMJC
+PA-2025-000187,95810,Overnight sleep study in a sleep lab,Sleep studies,standard,2025-01-03T19:08:35Z,2025-01-09T21:03:49Z,approved,false,false,,SYN-4WFM623J
+PA-2025-000188,71250,"CT scan of the chest, without contrast",Advanced imaging,expedited,2025-01-03T19:13:21Z,2025-01-04T18:21:48Z,approved,false,false,,SYN-KKJTKDY4
+PA-2025-000189,E2402,Wound vacuum pump (negative pressure wound therapy),Durable medical equipment,standard,2025-01-03T19:14:56Z,2025-01-08T03:34:18Z,approved,false,false,,SYN-8L3M5KR8
+PA-2025-000190,75574,CT angiography of the heart arteries (coronary CTA),Advanced imaging,standard,2025-01-03T19:15:30Z,2025-01-08T02:03:15Z,approved,false,false,,SYN-CQTDBKJF
+PA-2025-000191,78815,PET/CT scan from the base of the skull to mid-thigh,Advanced imaging,standard,2025-01-03T19:20:04Z,2025-01-18T20:47:49Z,approved,false,false,,SYN-YY3W4R92
+PA-2025-000192,81162,BRCA1 and BRCA2 gene test for inherited breast and ovarian cancer risk,Genetic testing,standard,2025-01-03T19:21:37Z,2025-01-07T09:52:43Z,approved,false,false,,SYN-5MJLFY3D
+PA-2025-000193,E0601,CPAP machine for sleep apnea,Durable medical equipment,standard,2025-01-03T19:22:00Z,2025-01-04T19:50:45Z,approved,false,false,,SYN-Y5F5VV2Y
+PA-2025-000194,0022,Skilled nursing facility stay,Post-acute facility care,expedited,2025-01-03T19:58:03Z,2025-01-05T09:08:45Z,approved,false,false,,SYN-C288FE8F
+PA-2025-000195,0023,"Home health care, start of an episode of care",Home health,expedited,2025-01-03T20:02:03Z,2025-01-04T09:12:24Z,approved,false,false,,SYN-6LEFCARP
+PA-2025-000196,72148,"MRI of the lower back (lumbar spine), without contrast",Advanced imaging,standard,2025-01-03T20:02:30Z,2025-01-07T22:21:30Z,approved,false,false,,SYN-XKTMRG2Q
+PA-2025-000197,73721,"MRI of a leg joint such as the knee, without contrast",Advanced imaging,standard,2025-01-03T20:11:53Z,2025-01-10T04:47:31Z,approved,false,false,,SYN-LJDWJMTR
+PA-2025-000198,29881,Knee arthroscopy to repair or remove a torn meniscus,Outpatient surgery,standard,2025-01-03T20:14:05Z,2025-01-09T16:54:03Z,approved,false,false,,SYN-UHQHYGC8
+PA-2025-000199,70553,"MRI of the brain, without and then with contrast",Advanced imaging,standard,2025-01-03T20:25:28Z,2025-01-08T23:21:53Z,approved,false,false,,SYN-7WRV8ZNK
+PA-2025-000200,78815,PET/CT scan from the base of the skull to mid-thigh,Advanced imaging,standard,2025-01-03T20:37:38Z,2025-01-14T00:41:46Z,approved,false,false,,SYN-5U3GCE69
