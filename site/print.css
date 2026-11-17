@@ -1,22 +1,32 @@
-/* Print: black on white, every table on paper, link targets spelled out. */
+/* Print: black on white, the facts label as a paper label, every table on paper,
+   link targets spelled out. Chart marks keep their fills. */
 
 @page {
   margin: 1.5cm;
 }
 
 :root {
-  --color-text: #000000;
-  --color-muted: #333333;
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-border: #999999;
-  --color-link: #000000;
-  --color-notice: #ffffff;
-  --color-notice-border: #000000;
+  color-scheme: light;
+  --ink: #000000;
+  --ink-2: #333333;
+  --ink-3: #555555;
+  --page: #ffffff;
+  --hairline: #999999;
+  --axis: #777777;
+  --rule: #000000;
+  --approved: #2a5bd7;
+  --denied: #e0662b;
+  --track: #d9e1f5;
+  --band-near: #dce4f8;
+  --band-far: #eef2fb;
+  --link: #000000;
+}
+
+html {
+  font-size: 10pt;
 }
 
 body {
-  font-size: 10.5pt;
   color: #000000;
   background: #ffffff;
 }
@@ -24,52 +34,111 @@ body {
 .skip-link,
 .status,
 noscript,
-#downloads {
+.list-tools,
+.list-result,
+.list-empty,
+.hero__flag a,
+.site-footer__links {
   display: none !important;
 }
 
 .container {
+  width: auto;
   max-width: none;
-  padding: 0;
+  margin: 0;
 }
 
-.site-header {
-  padding-top: 0;
+.hero {
+  padding: 0 0 0.7cm;
+  background: none;
+  color: #000000;
 }
 
-.notice {
-  border: 1px solid #000000;
-  margin: 0.5cm 0;
+.hero__inner {
+  grid-template-columns: minmax(0, 1fr) 8.6cm;
+  gap: 0.8cm;
 }
 
-.notice p {
-  padding: 0.25cm;
+.hero__text {
+  gap: 0.5cm;
 }
 
-.section {
-  margin: 0.6cm 0;
+.hero__plan {
+  font-size: 30pt;
 }
 
-.table-wrap {
-  overflow: visible;
+.hero__title {
+  font-size: 15pt;
 }
 
-.data-table {
+.hero__meta {
+  border-top-color: #000000;
+}
+
+.hero__meta-line {
+  border-bottom-color: #000000;
+  font-size: 10pt;
+}
+
+.hero__meta-line > span {
+  font-size: 18pt;
+}
+
+.hero__intro {
+  font-size: 10pt;
+}
+
+.hero__flag {
+  color: #000000;
   font-size: 9.5pt;
 }
 
-.data-table thead {
-  display: table-header-group;
-}
-
-.data-table tr,
-.summary-grid__item,
-.definition-list dd {
+.facts {
+  max-width: none;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
-h2 {
+.facts:focus {
+  outline: none;
+}
+
+.report {
+  padding-top: 0;
+}
+
+.report-section {
+  display: block;
+  padding: 0.3cm 0 0.7cm;
+  border-top-width: 6pt;
+}
+
+.report-section__head {
+  margin-bottom: 0.4cm;
+}
+
+.report-section__head h2 {
+  font-size: 18pt;
+}
+
+.report-section__head p {
+  max-width: none;
+}
+
+.chart,
+.split__appeal,
+.definition-list__row,
+.breakout,
+.data-table tr,
+.notice {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+h2,
+h3,
+.chart__head,
+.items-group__head {
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -79,6 +148,37 @@ h2 {
   page-break-before: always;
 }
 
+.bullet__band,
+.bullet__bar,
+.split__seg,
+.meter,
+.meter__fill,
+.key {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.table-wrap {
+  overflow: visible;
+}
+
+.data-table {
+  font-size: 9pt;
+}
+
+.data-table thead {
+  display: table-header-group;
+}
+
+/* The whole list goes on paper even if a filter is on screen. */
+.items-table tbody[hidden] {
+  display: table-row-group !important;
+}
+
+.items-table tr[hidden] {
+  display: table-row !important;
+}
+
 main a[href^="http"]::after,
 .site-footer a[href^="http"]::after {
   content: " (" attr(href) ")";
@@ -86,6 +186,44 @@ main a[href^="http"]::after,
   word-break: break-all;
 }
 
-.summary-grid {
-  grid-template-columns: repeat(3, 1fr);
+.report-section:last-child {
+  padding-bottom: 0.3cm;
+}
+
+.definition-list__row {
+  padding: 0.22cm 0;
+}
+
+.subsection {
+  margin-top: 0.6cm;
+}
+
+.report-note {
+  margin-top: 0.4cm;
+}
+
+.architecture {
+  margin-top: 0.4cm;
+}
+
+.site-footer {
+  padding: 0.25cm 0 0;
+  border-top: 6pt solid #000000;
+  background: none;
+  color: #000000;
+  font-size: 8.5pt;
+  break-inside: avoid;
+}
+
+.site-footer__inner {
+  gap: 0.1cm;
+}
+
+.site-footer p {
+  margin-bottom: 0.1cm;
+}
+
+.site-footer a,
+.site-footer__fine {
+  color: #000000;
 }

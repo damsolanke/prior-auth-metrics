@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prior Authorization Metrics | Lone Star Senior Health</title>
   <meta name="description" content="Prior authorization approvals, denials, appeals and decision times for Lone Star Senior Health, a fictional Medicare Advantage plan, as required by 42 CFR 422.122(c).">
+  <meta name="theme-color" content="#1d3e9e">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/print.css" media="print">
@@ -12,165 +13,223 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to the figures</a>
+  <a class="skip-link" href="#facts">Skip to the figures</a>
 
-  <header class="site-header" id="top">
-    <div class="container">
-      <p class="site-header__plan" id="plan-name">Lone Star Senior Health</p>
-      <h1 class="site-header__title" id="page-title">Prior authorization metrics</h1>
-      <p class="site-header__meta">
-        Medicare Advantage contract <span id="contract-number">H9999</span>,
-        calendar year <span id="reporting-year">2025</span>
-      </p>
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="container hero__inner">
+        <header class="hero__text">
+          <div>
+            <p class="hero__plan" id="plan-name">Lone Star Senior Health</p>
+            <h1 class="hero__title" id="page-title">Prior authorization metrics</h1>
+            <p class="hero__meta">
+              <span class="hero__meta-line">Medicare Advantage contract <span id="contract-number">H9999</span></span>
+              <span class="hero__meta-line">Calendar year <span id="reporting-year">2025</span></span>
+            </p>
+          </div>
+          <div>
+            <p class="hero__intro">
+              Medicare Advantage organizations must post prior authorization data for each contract by March 31,
+              covering the previous calendar year, under
+              <a id="regulation-link" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.122"><span class="nowrap">42 CFR 422.122(c)</span></a>.
+              The figures cover every item and service on the plan's prior authorization list and leave out drugs.
+            </p>
+            <p class="hero__flag" id="synthetic-flag">
+              This plan is fictional, and every figure on this page comes from synthetic data.
+              <a class="nowrap" href="#about-page">Read about this page</a>
+            </p>
+          </div>
+        </header>
+
+        <section class="facts" id="facts" aria-labelledby="facts-title" tabindex="-1">
+          <h2 class="facts__title" id="facts-title"><span class="facts__title-text">Prior Authorization Facts</span></h2>
+          <p class="facts__line" id="facts-contract">Medicare Advantage contract H9999</p>
+          <p class="facts__serving" id="facts-serving">All requests received in calendar year 2025</p>
+          <p id="status" class="status" role="status" aria-live="polite">Loading the latest figures.</p>
+          <noscript>
+            <p class="status status--error">
+              This page needs JavaScript to show the figures. The data is also available as
+              <a href="/metrics.sample.json">a JSON file</a>.
+            </p>
+          </noscript>
+
+          <div class="facts__body" id="facts-body" hidden>
+            <p class="facts__total">
+              <span class="facts__total-sub">With a decision</span>
+              <span class="facts__total-name">Requests</span>
+              <span class="facts__total-value" id="facts-requests"></span>
+            </p>
+
+            <p class="facts__pct-head" aria-hidden="true">% of decided requests*</p>
+            <table class="facts__table" id="facts-rates">
+              <caption class="visually-hidden">Approvals, denials and appeals, items 2 to 7 of 42 CFR 422.122(c)</caption>
+              <thead class="facts__quiet-head">
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Measure and count</span></th>
+                  <th scope="col"><span class="visually-hidden">Percent of decided requests</span></th>
+                </tr>
+              </thead>
+            </table>
+
+            <table class="facts__table facts__table--times" id="facts-times">
+              <caption class="visually-hidden">Time from request to decision, items 8 and 9 of 42 CFR 422.122(c)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="facts__times-head">Time to a decision</th>
+                  <th scope="col"><span class="visually-hidden">Hours and days</span></th>
+                </tr>
+              </thead>
+            </table>
+
+            <p class="facts__items">
+              <span class="facts__name">Items and services on the list</span>
+              <span class="facts__items-value" id="facts-items"></span>
+            </p>
+
+            <div class="facts__notes" id="facts-notes"></div>
+          </div>
+        </section>
+      </div>
     </div>
-  </header>
 
-  <aside class="notice notice--synthetic" id="synthetic-notice" aria-label="About this data">
-    <div class="container">
-      <p id="data-notice">
-        Lone Star Senior Health is a fictional health plan created for a course project. Every figure on this
-        page comes from synthetic data. No real members, providers or claims are involved.
-      </p>
+    <div class="container report">
+      <section class="report-section" id="timeframes" aria-labelledby="timeframes-heading">
+        <div class="report-section__head">
+          <h2 id="timeframes-heading">Time from request to decision</h2>
+          <p>
+            Measured in calendar time from when the plan received a request to its decision. Standard requests are
+            routine reviews. Expedited requests are reviews where waiting could seriously harm the member's health,
+            so the plan has to decide faster.
+          </p>
+        </div>
+        <div class="report-section__body">
+          <div class="chart-stack" id="speed-charts"></div>
+          <p class="report-note">
+            In 2025 the limits were 72 hours for expedited requests and 14 calendar days for standard requests.
+            From 2026 the standard limit is 7 calendar days.
+          </p>
+        </div>
+      </section>
+
+      <section class="report-section" id="decisions" aria-labelledby="decisions-heading">
+        <div class="report-section__head">
+          <h2 id="decisions-heading">Approvals, denials and appeals</h2>
+          <p>
+            Each wide bar splits the requests of one type that had a decision into approved and denied. The thin bar
+            below it shows how appeals turned out. Exact definitions are under
+            <a href="#definitions">how these numbers are calculated</a>.
+          </p>
+        </div>
+        <div class="report-section__body">
+          <div class="chart-stack" id="outcome-charts"></div>
+
+          <div class="subsection" id="supplementary">
+            <h3 id="supplementary-heading">More detail</h3>
+            <p class="report-note">Breakouts CMS recommends in its reporting template. They are not among the nine required items.</p>
+            <div class="table-wrap" role="region" aria-labelledby="supplementary-heading" tabindex="0">
+              <table class="data-table breakout-table" id="supplementary-table">
+                <caption class="visually-hidden">Optional breakouts</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col" class="num">Percent</th>
+                    <th scope="col" class="num">Requests</th>
+                    <th scope="col" class="num">Out of</th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section" id="items" aria-labelledby="items-heading">
+        <div class="report-section__head">
+          <h2 id="items-heading">Items and services that require prior authorization</h2>
+          <p>Item 1 of 42 CFR 422.122(c). <span id="items-count"></span></p>
+        </div>
+        <div class="report-section__body">
+          <div class="list-tools">
+            <div class="search">
+              <label for="items-search">Search the list</label>
+              <input id="items-search" type="search" autocomplete="off" spellcheck="false"
+                placeholder="Name or code, such as MRI or E0601" aria-describedby="items-result">
+            </div>
+            <div class="chips" id="items-chips" role="group" aria-label="Show one category"></div>
+          </div>
+          <p class="list-result" id="items-result" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="data-table items-table" id="items-table">
+              <caption>Prior authorization list for the reporting year, grouped by category</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item or service</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Prior authorization required</th>
+                </tr>
+              </thead>
+            </table>
+          </div>
+          <p class="list-empty" id="items-empty" hidden>
+            Nothing on the list matches.
+            <button class="text-button" type="button" id="items-reset">Show the whole list</button>
+          </p>
+        </div>
+      </section>
+
+      <section class="report-section" id="definitions" aria-labelledby="definitions-heading">
+        <div class="report-section__head">
+          <h2 id="definitions-heading">How these numbers are calculated</h2>
+          <p id="cohort-description"></p>
+        </div>
+        <div class="report-section__body">
+          <dl class="definition-list" id="definitions-list"></dl>
+          <p class="report-note" id="method-notes"></p>
+          <div class="subsection" id="data-notes">
+            <h3 id="data-notes-heading">Data notes</h3>
+            <ul class="notes-list" id="data-notes-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section" id="about-page" aria-labelledby="about-heading">
+        <div class="report-section__head">
+          <h2 id="about-heading">About this page</h2>
+        </div>
+        <div class="report-section__body">
+          <aside class="notice" id="synthetic-notice" aria-label="About this data">
+            <p id="data-notice">
+              Lone Star Senior Health is a fictional health plan created for a course project. Every figure on this
+              page comes from synthetic data. No real members, providers or claims are involved.
+            </p>
+          </aside>
+          <p class="architecture">
+            The page runs on Azure. <span class="nowrap">Azure SQL Database</span> holds the request records,
+            an <span class="nowrap">Azure Functions</span> job recomputes the totals on a schedule and publishes
+            them, <span class="nowrap">Azure Static Web Apps</span> serves this page, and
+            <span class="nowrap">Application Insights</span> watches both the page and the job.
+          </p>
+        </div>
+      </section>
     </div>
-  </aside>
-
-  <main id="main" class="container">
-    <p id="status" class="status" role="status" aria-live="polite">Loading the latest figures.</p>
-    <noscript>
-      <p class="status status--error">
-        This page needs JavaScript to show the figures. The data is also available as
-        <a href="/metrics.sample.json">a JSON file</a>.
-      </p>
-    </noscript>
-
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About this report</h2>
-      <p>
-        Medicare Advantage organizations must post prior authorization data for each contract by March 31,
-        covering the previous calendar year, under
-        <a id="regulation-link" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.122">42 CFR 422.122(c)</a>.
-        The figures cover every item and service on the plan's prior authorization list and leave out drugs.
-        Standard requests are routine reviews. Expedited requests are reviews where waiting could seriously harm the
-        member's health, so the plan has to decide faster.
-      </p>
-      <p id="cohort-description" class="section__note"></p>
-    </section>
-
-    <section id="summary" class="section" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">At a glance</h2>
-      <dl class="summary-grid" id="summary-list"></dl>
-    </section>
-
-    <section id="decisions" class="section" aria-labelledby="decisions-heading">
-      <h2 id="decisions-heading">Approvals, denials and appeals</h2>
-      <div class="table-wrap">
-        <table class="data-table" id="decisions-table">
-          <caption>Items 2 through 7 of 42 CFR 422.122(c). Counts are shown next to each percentage.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Measure</th>
-              <th scope="col" class="num">Percent</th>
-              <th scope="col" class="num">Requests</th>
-              <th scope="col" class="num">Out of</th>
-            </tr>
-          </thead>
-          <tbody id="decisions-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="timeframes" class="section" aria-labelledby="timeframes-heading">
-      <h2 id="timeframes-heading">Time from request to decision</h2>
-      <p class="section__note">
-        Measured in calendar time from when the plan received a request to its decision. In 2025 the limits were
-        72 hours for expedited requests and 14 calendar days for standard requests. From 2026 the standard limit is
-        7 calendar days.
-      </p>
-      <div class="table-wrap">
-        <table class="data-table" id="timeframes-table">
-          <caption>Items 8 and 9 of 42 CFR 422.122(c)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Request type</th>
-              <th scope="col" class="num">Average</th>
-              <th scope="col" class="num">Median</th>
-              <th scope="col" class="num">Requests</th>
-            </tr>
-          </thead>
-          <tbody id="timeframes-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="supplementary" class="section" aria-labelledby="supplementary-heading">
-      <h2 id="supplementary-heading">More detail</h2>
-      <p class="section__note">Breakouts CMS recommends in its reporting template. They are not among the nine required items.</p>
-      <div class="table-wrap">
-        <table class="data-table" id="supplementary-table">
-          <caption>Optional breakouts</caption>
-          <thead>
-            <tr>
-              <th scope="col">Measure</th>
-              <th scope="col" class="num">Percent</th>
-              <th scope="col" class="num">Requests</th>
-              <th scope="col" class="num">Out of</th>
-            </tr>
-          </thead>
-          <tbody id="supplementary-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="items" class="section" aria-labelledby="items-heading">
-      <h2 id="items-heading">Items and services that require prior authorization</h2>
-      <p class="section__note">Item 1 of 42 CFR 422.122(c). <span id="items-count"></span></p>
-      <div class="table-wrap">
-        <table class="data-table" id="items-table">
-          <caption>Prior authorization list for the reporting year</caption>
-          <thead>
-            <tr>
-              <th scope="col">Category</th>
-              <th scope="col">Item or service</th>
-              <th scope="col">Code</th>
-              <th scope="col">Code set</th>
-              <th scope="col">Prior authorization required</th>
-            </tr>
-          </thead>
-          <tbody id="items-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="definitions" class="section" aria-labelledby="definitions-heading">
-      <h2 id="definitions-heading">How each figure is counted</h2>
-      <dl class="definition-list" id="definitions-list"></dl>
-      <p class="section__note" id="method-notes"></p>
-    </section>
-
-    <section id="data-notes" class="section" aria-labelledby="data-notes-heading">
-      <h2 id="data-notes-heading">Data notes</h2>
-      <ul id="data-notes-list"></ul>
-    </section>
-
-    <section id="downloads" class="section" aria-labelledby="downloads-heading">
-      <h2 id="downloads-heading">Download the data</h2>
-      <ul class="download-list">
-        <li><a id="download-json" href="/metrics.sample.json">Figures and list as JSON</a></li>
-        <li id="download-csv-item"><a id="download-csv" href="#">Figures and list as CSV</a></li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>
-        Required by the
-        <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)</a>.
-        Report generated <time id="generated-at"></time>.
-      </p>
-      <p class="site-footer__fine">Lone Star Senior Health and contract H9999 are fictional.</p>
+    <div class="container site-footer__inner">
+      <div>
+        <p class="site-footer__updated">Last updated <time id="generated-at"></time></p>
+        <ul class="site-footer__links" id="downloads">
+          <li><a id="download-json" href="/metrics.sample.json">Figures and list as JSON</a></li>
+          <li id="download-csv-item"><a id="download-csv" href="#">Figures and list as CSV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p>
+          Medicare Advantage contract <span id="footer-contract">H9999</span>. Required by the
+          <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)</a>.
+        </p>
+        <p class="site-footer__fine" id="footer-fiction">Lone Star Senior Health and contract H9999 are fictional.</p>
+      </div>
     </div>
   </footer>
 </body>
