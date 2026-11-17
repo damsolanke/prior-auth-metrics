@@ -1,0 +1,21 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "METRICS_SCHEDULE": "0 0 7 * * *",
+    "SQL_SERVER": "sql-lsshpa-xxxxxx.database.windows.net",
+    "SQL_DATABASE": "sqldb-pa-metrics",
+    "SQL_ODBC_DRIVER": "ODBC Driver 18 for SQL Server",
+    "PUBLIC_BLOB_ENDPOINT": "https://stlsshpaxxxxxx.blob.core.windows.net/",
+    "INTAKE_BLOB_ENDPOINT": "https://stlsshinxxxxxx.blob.core.windows.net/",
+    "PUBLIC_CONTAINER": "public",
+    "INCOMING_CONTAINER": "incoming",
+    "PROCESSED_CONTAINER": "processed",
+    "PLAN_NAME": "Lone Star Senior Health",
+    "CONTRACT_NUMBER": "H9999",
+    "REPORTING_YEAR": "",
+    "REPORT_TIMEZONE": "America/Chicago",
+    "DATA_IS_SYNTHETIC": "true"
+  }
+}
