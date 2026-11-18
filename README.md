@@ -46,7 +46,7 @@ The flow, end to end.
 - Admins sign in with Microsoft Entra ID and need a custom `admin` role. Their page posts a CSV to `/api/upload`, which validates the file and writes it to the private `incoming` container.
 - Once a day at 07:00 UTC, and whenever called, the Function loads any new CSV into SQL, moves the file to `processed`, recomputes the report and writes `metrics.json` and `metrics.csv` to the `public` container.
 - SQL and Blob Storage only ever see the Function's system-assigned managed identity. There is no SQL login and no password anywhere in the code or settings.
-- Bicep under `infra/` defines every resource, and four GitHub Actions workflows test, provision and deploy.
+- Bicep under `infra/` defines every resource, and five GitHub Actions workflows test, provision, deploy and wake the database before a demo.
 
 ## Repository layout
 
@@ -61,7 +61,7 @@ sql/             schema.sql and grant_function_identity.sql
 infra/           main.bicep, main.parameters.json, modules/
 scripts/         vendor_shared.py (packaging), configure_site.py (points the page at the blob)
 tests/           pytest suite
-.github/         ci.yml, infra.yml, function.yml, site.yml
+.github/         ci.yml, infra.yml, function.yml, site.yml, warm-up.yml
 ```
 
 Azure Functions packages a single folder, so `scripts/vendor_shared.py` copies `metrics/` and `pa_azure/` into `function_app/` (and `metrics/` into `api/`) at build time. Git ignores the copies, so the root packages stay the only source.
@@ -218,6 +218,7 @@ This section makes no price claims. Use the [Azure pricing calculator](https://a
 
 - Static Web Apps runs on the Free plan, which includes 100 GB of bandwidth a month according to Microsoft's quota page.
 - Azure SQL Database runs on the free offer. Microsoft documents 100,000 vCore seconds, 32 GB of data and 32 GB of backup storage free each month per database, for up to 10 databases per subscription. After 15 idle minutes the free database pauses, and with `AutoPause` it stays paused for the rest of the month once the allowance is used. Even then the public page keeps working, because it reads the last published file from storage.
+- The `warm-up` workflow keeps the database awake for a demo. It calls the health check with the database probe every 10 minutes on November 25 and December 2, 2026, from 4:00 PM to 10:50 PM Central, and it also runs by hand from the Actions tab. It reads the function key at run time through the same OpenID Connect sign-in as the other workflows, so no key is stored. One evening awake uses about 13,000 of the month's 100,000 free vCore seconds, assuming the database idles at its 0.5 vCore minimum.
 - Flex Consumption bills the Function for executions and memory time while it runs. Here it runs once a day with an instance ceiling of 10.
 - Storage, Log Analytics ingestion (capped at 1 GB a day here), standard availability tests and alert rules all bill on usage. Microsoft's availability test documentation notes that standard tests incur charges, so the frequency is a template parameter (`availabilityTestFrequency`) and the three locations are listed in `infra/modules/alerts.bicep`.
 

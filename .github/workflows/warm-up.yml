@@ -1,0 +1,83 @@
+name: warm-up
+
+# The free serverless database pauses after about 15 idle minutes, and the first call after a pause
+# waits about a minute while it resumes. This workflow calls the health check with the database
+# probe so a live publish or health call answers at once. It runs every 10 minutes during the two
+# class sessions where the project is presented, and by hand from the Actions tab before any other
+# demo. GitHub can start a scheduled run a few minutes late, so the window opens an hour early.
+on:
+  workflow_dispatch:
+  schedule:
+    # Wednesday, November 25, 2026, 4:00 PM to 10:50 PM Central (UTC-6)
+    - cron: "*/10 22-23 25 11 *"
+    - cron: "*/10 0-4 26 11 *"
+    # Wednesday, December 2, 2026, the second presentation slot, same hours
+    - cron: "*/10 22-23 2 12 *"
+    - cron: "*/10 0-4 3 12 *"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: warm-up
+  cancel-in-progress: true
+
+jobs:
+  wake:
+    name: Wake the database
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-msitm5350-project2' }}
+      FUNCTION_APP_NAME: ${{ vars.FUNCTION_APP_NAME }}
+    steps:
+      - name: Skip scheduled runs after the 2026 class
+        id: window
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then
+            echo "The scheduled dates were for the 2026 class. Nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sign in to Azure with OpenID Connect
+        if: steps.window.outputs.skip != 'true'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Call the health check with the database probe
+        if: steps.window.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$FUNCTION_APP_NAME" ]; then
+            echo "Set the FUNCTION_APP_NAME repository variable first." >&2
+            exit 1
+          fi
+          # The key is read at run time and masked, so it is never stored in the repository.
+          key=$(az functionapp keys list -g "$RESOURCE_GROUP" -n "$FUNCTION_APP_NAME" \
+            --query functionKeys.default -o tsv)
+          echo "::add-mask::$key"
+          # Flex Consumption apps report the host name under properties, older plans at the top level.
+          host=$(az functionapp show -g "$RESOURCE_GROUP" -n "$FUNCTION_APP_NAME" \
+            --query "defaultHostName || properties.defaultHostName" -o tsv)
+          if [ -z "$key" ] || [ -z "$host" ]; then
+            echo "Could not read the function key or the host name." >&2
+            exit 1
+          fi
+          for attempt in 1 2 3 4; do
+            code=$(curl -sS -o health.json -m 150 -w '%{http_code}' \
+              -H "x-functions-key: $key" "https://$host/api/health?sql=1" || true)
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ] && grep -q '"sql": "ok"' health.json; then
+              cat health.json
+              echo "The database is awake." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "The health check did not report sql ok." >> "$GITHUB_STEP_SUMMARY"
+          cat health.json || true
+          exit 1
