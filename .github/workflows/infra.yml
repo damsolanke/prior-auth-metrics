@@ -24,9 +24,9 @@ jobs:
     name: Deploy Bicep
     runs-on: ubuntu-latest
     env:
-      SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN }}
-      SQL_ADMIN_OBJECT_ID: ${{ vars.SQL_ADMIN_OBJECT_ID }}
-      ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+      SQL_ADMIN_LOGIN: ${{ secrets.SQL_ADMIN_LOGIN }}
+      SQL_ADMIN_OBJECT_ID: ${{ secrets.SQL_ADMIN_OBJECT_ID }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
     steps:
       - uses: actions/checkout@v7
 
@@ -40,7 +40,7 @@ jobs:
       - name: Check required variables
         run: |
           if [ -z "$SQL_ADMIN_LOGIN" ] || [ -z "$SQL_ADMIN_OBJECT_ID" ]; then
-            echo "::error::Set the SQL_ADMIN_LOGIN and SQL_ADMIN_OBJECT_ID repository variables first."
+            echo "::error::Set the SQL_ADMIN_LOGIN and SQL_ADMIN_OBJECT_ID repository secrets first."
             exit 1
           fi
 

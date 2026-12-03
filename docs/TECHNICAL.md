@@ -156,7 +156,7 @@ Everything below runs in your own subscription and GitHub repository. Static Web
 
 2. Create a deployment identity for GitHub. Register an Entra application, add a federated credential for the `main` branch, and give its service principal Contributor plus Role Based Access Control Administrator on the resource group. That second role lets the template assign roles to the Function's identity. The subject has to match the claim GitHub presents exactly. For this repository GitHub sends the owner and repository IDs too, as in `repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main`, and a failed `azure/login` step prints the subject it presented.
 
-3. Add repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`. Add repository variables `SQL_ADMIN_LOGIN` and `SQL_ADMIN_OBJECT_ID` for the Entra user or group that will administer SQL, plus `ALERT_EMAIL` and `AZURE_RESOURCE_GROUP` if you want them.
+3. Add repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`. Add `SQL_ADMIN_LOGIN` and `SQL_ADMIN_OBJECT_ID` as secrets too, for the Entra user or group that will administer SQL, plus `ALERT_EMAIL` if you want alert emails. They are secrets rather than variables because GitHub hides secret values in run logs, and anyone can read the logs of a public repository. `AZURE_RESOURCE_GROUP` is an optional repository variable.
 
 4. Run the `infra` workflow. Its summary lists the outputs. Copy `functionAppName` into a `FUNCTION_APP_NAME` variable and `metricsJsonUrl` into `METRICS_URL`.
 
